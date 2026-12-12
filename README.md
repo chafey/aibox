@@ -62,14 +62,6 @@ git submodule update --init --recursive
 ./build.sh
 ```
 
-## Download Qwen38 Flash Next Model
-```bash
-mkdir models
-export HF_TOKEN=TODO
-hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
-hf download jesdga/Qwen3.8-FN-NVFP4-DQ6_K.basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
-```
-
 ## Verify basalt is working properly
 ```bash
 [chafey@nixosai:~/aibox]$ basalt/bin/basalt doctor
@@ -79,8 +71,14 @@ basalt doctor: cuBLAS 13.10.0 (/nix/store/gqqz3qqqnnsm11x3451kpd60pgmrrwp6-cuda-
 basalt doctor: Python 3.12.16 (/home/chafey/aibox/basalt/.venv/bin/python) with the packages uv.lock pins
 basalt doctor: port 8080 on 127.0.0.1 is free
 basalt doctor: no problems found
+```
 
-[chafey@nixosai:~/aibox]$ sudo systemctl start basalt
+## Download Qwen38 Flash Next Model
+```bash
+mkdir models
+export HF_TOKEN=TODO
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
+hf download jesdga/Qwen3.8-FN-NVFP4-DQ6_K.basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
 ```
 
 ## Update nix configuration
@@ -91,4 +89,6 @@ sudo nixos-rebuild switch
 sudo reboot -h now
 ```
 
-NOTE - this config disables password ssh auth for security purposes, you must have your ssh key copied over before!
+NOTES:
+- This config enables basalt to run with qwen38 flash next on startup via systemd
+- This config disables password ssh auth for security purposes, you must have your ssh key copied over before!
