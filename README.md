@@ -15,11 +15,18 @@ TODO
 
 ## Install NixOS
 
+## generate ssh key
+```bash
+ssh-keygen -t ed25519 -C "chafey@gmail.com"
+```
+
+Add ssh public key to github 
+
 ## Pull repository and submodules
 
 ```bash
 cd ~
-git clone https://github.com/chafey/aibox
+git clone git@github.com:chafey/aibox.git
 cd aibox
 git submodule update --init --recursive
 ```
