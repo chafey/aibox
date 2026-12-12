@@ -31,7 +31,7 @@ git clone https://github.com/chafey/aibox.git
 
 ```bash
 sudo rm /etc/nixos/configuration.nix
-sudo ln -is ~/aibox/nixconfig/configuration-init.nix /etc/nixos/configuration.nix 
+sudo ln -ifs ~/aibox/nixconfig/configuration-init.nix /etc/nixos/configuration.nix 
 sudo nixos-rebuild switch --upgrade
 sudo reboot -h now
 ```
@@ -39,9 +39,14 @@ NOTE - configuration-init allows ssh using password so you can copy your key bef
 
 ## Copy Your Local ssh key to nixosai
 ```powershell
+ssh nixosai
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 NOTE - From here on out you can ssh into the box from another machine
+
+```powershell
+ssh nixosai
+```
 
 ## Create ssh key for nixosai
 ```bash
@@ -74,7 +79,7 @@ git submodule update --init --recursive
 
 ## Verify basalt is working properly
 ```bash
-[chafey@nixosai:~/aibox]$ basalt/bin/basalt doctor
+basalt/bin/basalt doctor
 basalt doctor: the NVIDIA driver 620.73.04 (CUDA 13.5)
 basalt doctor: GPU 0 RTX PRO 6000 Blackwell Max-Q Workstation Edition (12.0)
 basalt doctor: cuBLAS 13.10.0 (/nix/store/gqqz3qqqnnsm11x3451kpd60pgmrrwp6-cuda-merged-13.5/lib/libcublas.so.13)
@@ -84,6 +89,7 @@ basalt doctor: no problems found
 ```
 
 ## Download Qwen38 Flash Next Model
+
 ```bash
 mkdir models
 export HF_TOKEN="GET FROM HUGGINGFACE"
@@ -98,7 +104,7 @@ hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir m
 ## Update nix configuration
 
 ```bash
-sudo ln -is ~/aibox/configuration.nix /etc/nixos/configuration.nix 
+sudo ln -ifs ~/aibox/nixconfig/configuration.nix /etc/nixos/configuration.nix 
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
