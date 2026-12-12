@@ -66,7 +66,10 @@ basalt doctor: no problems found
 ## Update nix configuration
 
 ```bash
-sudo ln -is /etc/nixos/configuration.nix aibox/configuration.nix
+sudo rm /etc/nixos/configuration.nix
+sudo rm /etc/nixos/hardware-configuration.nix
+sudo ln -is /etc/nixos/configuration.nix ~/aibox/configuration.nix
+sudo ln -is /etc/nixos/hardware-configuration.nix ~/aibox/hardware-configuration.nix
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
