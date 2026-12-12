@@ -19,16 +19,15 @@ TODO
 - Create 128GB Swap partition
 - Create root partion with remaining space
 
-## Pull repository
+## Pull aibox Repository
 
 ```bash
 cd ~
 nix-shell -p git
 git clone https://github.com/chafey/aibox.git
-cd aibox
 ```
 
-## Update nix configuration
+## Update NixOS Configuration
 
 ```bash
 sudo rm /etc/nixos/configuration.nix
@@ -38,26 +37,26 @@ sudo reboot -h now
 ```
 NOTE - configuration-init allows ssh using password so you can copy your key before disabling password auth
 
-## Copy your ssh key
+## Copy Your Local ssh key to nixosai
 ```powershell
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 NOTE - From here on out you can ssh into the box from another machine
 
-## Create ssh key
+## Create ssh key for nixosai
 ```bash
 ssh-keygen -t ed25519 -C "chafey@gmail.com"
 ```
-upload key to github
+upload nixosai ssh key to github
 
-## Update remote uri now that ssh key is copied
+## Update git remote uri to use ssh
 ```bash
+cd aibox
 git remote set-url origin git@github.com:chafey/aibox.git
 ```
 
-## Setup build environment
+## Enable direnv to load dependencies needed to build basalt
 ```bash
-cd aibox
 direnv allow
 ```
 
@@ -93,11 +92,11 @@ hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir m
 ## Update nix configuration
 
 ```bash
-sudo ln -is /etc/nixos/configuration.nix ~/aibox/configuration.nix
+sudo ln -is ~/aibox/configuration.nix /etc/nixos/configuration.nix 
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
 
 NOTES:
 - This config enables basalt to run with qwen38 flash next on startup via systemd
-- This config disables password ssh auth for security purposes, you must have your ssh key copied over before!
+- This config disables password ssh auth for security purposes, this is why we copied your local ssh key over above

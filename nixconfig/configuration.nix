@@ -23,7 +23,7 @@
     serviceConfig = {
       # Replace with the actual path to your binary
       ExecStart = ''
-        ${pkgs.nix}/bin/nix-shell /home/chafey/src/basalt/shell.nix --run "/home/chafey/src/basalt/basalt/bin/basalt serve --config q38fn.json"
+        ${pkgs.nix}/bin/nix-shell /home/chafey/aibox/basalt/shell.nix --run "/home/chafey/aibox/basalt/bin/basalt serve --config q38fn.json"
       '';
       #ExecStart = "/home/chafey/src/basalt/basalt/bin/basalt serve --config q38fn.json";
 
@@ -36,7 +36,7 @@
       RestartSec = "5s";
 
       # Set working directory if your app relies on relative paths
-      WorkingDirectory = "/home/chafey/src/basalt";
+      WorkingDirectory = "/home/chafey/aibox/basalt";
     };
   };
 
@@ -67,7 +67,7 @@
 
   # Enable the OpenSSH Daemon
   services.openssh = {
-    enable = true; 
+    enable = true;
     settings.PasswordAuthentication = false;
     settings.KbdInteractiveAuthentication = false;
   };
