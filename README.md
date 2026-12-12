@@ -38,9 +38,7 @@ cd aibox
 
 ```bash
 sudo rm /etc/nixos/configuration.nix
-sudo rm /etc/nixos/hardware-configuration.nix
 sudo ln -is ~/aibox/nixconfig/configuration-init.nix /etc/nixos/configuration.nix 
-sudo ln -is ~/aibox/nixconfig/hardware-configuration.nix /etc/nixos/hardware-configuration.nix 
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
