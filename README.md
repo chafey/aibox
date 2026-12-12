@@ -19,11 +19,6 @@ TODO
 - Create 128GB Swap partition
 - Create root partion with remaining space
 
-## Update nixos to latest
-```bash
-sudo nixos-rebuild switch --upgrade
-sudo reboot -h now
-```
 
 ## Pull repository
 
@@ -44,9 +39,10 @@ sudo reboot -h now
 ```
 
 NOTE - From here on out you can ssh into the box from another machine
-``
+```powershell
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
-``
+```
+
 ## Setup build environment
 ```bash
 cd aibox
