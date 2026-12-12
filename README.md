@@ -7,6 +7,13 @@ Local LLM Setup for my ai box
 - 2TB nVME
 - Asus ProArt Creator x670e
 
+# TODO
+
+- add cloudflare tunnel
+- add openwebui
+- add comfyui?
+- add btop-cuda
+
 # Instructions
 
 ## BIOS Configuration
