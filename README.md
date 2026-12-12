@@ -45,15 +45,10 @@ sudo nixos-rebuild switch
 sudo reboot -h now
 ```
 
-
-## generate ssh key
-```bash
-ssh-keygen -t ed25519 -C "chafey@gmail.com"
-```
-
-Add ssh public key to github 
-
-
+NOTE - From here on out you can ssh into the box from another machine
+``
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+``
 ## Setup build environment
 ```bash
 cd aibox
@@ -96,3 +91,10 @@ sudo ln -is /etc/nixos/hardware-configuration.nix ~/aibox/hardware-configuration
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
+
+## generate ssh key
+```bash
+ssh-keygen -t ed25519 -C "chafey@gmail.com"
+```
+
+Add ssh public key to github
