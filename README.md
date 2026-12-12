@@ -50,6 +50,11 @@ ssh-keygen -t ed25519 -C "chafey@gmail.com"
 ```
 upload key to github
 
+## Update remote uri now that ssh key is copied
+```bash
+git remote set-url origin git@github.com:chafey/aibox.git
+```
+
 ## Setup build environment
 ```bash
 cd aibox
