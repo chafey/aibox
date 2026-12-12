@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "models": [
+    { 
+      "model": "/home/chafey/src/basalt/models/Qwen3.8-FN-NVFP4-DQ6_K.basalt", 
+      "alias": "q38fn", 
+      "gpu": 0, 
+      "kv": "int8",
+      "max-context": 262144,
+      "max-running": 2,
+      "vision": "dynamic"
+    }
+  ],
+  "engine": 
+  { 
+    "expert-cache": "auto",
+    "prefill": "auto",
+    "prefill-cpu-share": 0.65,
+    "spec": 7,
+    "spec-min-p": 0.5,
+    "resident-experts": true,
+    "vram-reserve-mib": 700
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "allowed-host": ["*"]
+  }
+}
