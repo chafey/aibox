@@ -49,6 +49,12 @@ ssh-keygen -t ed25519 -C "chafey@gmail.com"
 ```
 upload nixosai ssh key to github
 
+## Configure git on nixosai
+```bash
+git config --global user.email "chafey@gmail.com"
+git config --global user.name "Chris Hafey"
+```
+
 ## Update git remote uri to use ssh
 ```bash
 cd aibox

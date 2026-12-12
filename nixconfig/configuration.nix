@@ -23,7 +23,7 @@
     serviceConfig = {
       # Replace with the actual path to your binary
       ExecStart = ''
-        ${pkgs.nix}/bin/nix-shell /home/chafey/aibox/shell.nix --run "/home/chafey/aibox/basalt/bin/basalt serve --config q38fn.json"
+        ${pkgs.nix}/bin/nix-shell /home/chafey/aibox/shell.nix --run "/home/chafey/aibox/basalt/bin/basalt serve --config /home/chafey/aibox/config/q38fn.json"
       '';
       #ExecStart = "/home/chafey/src/basalt/basalt/bin/basalt serve --config q38fn.json";
 
