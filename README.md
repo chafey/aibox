@@ -19,8 +19,6 @@ TODO
 - Create 128GB Swap partition
 - Create root partion with remaining space
 
-
-
 ## Pull repository
 
 ```bash
@@ -35,15 +33,16 @@ cd aibox
 ```bash
 sudo rm /etc/nixos/configuration.nix
 sudo ln -is ~/aibox/nixconfig/configuration-init.nix /etc/nixos/configuration.nix 
-sudo nixos-rebuild switch
+sudo nixos-rebuild switch --upgrade
 sudo reboot -h now
 ```
+NOTE - configuration-init allows ssh using password so you can copy your key before disabling password auth
 
-NOTE - From here on out you can ssh into the box from another machine
+## Copy your ssh key
 ```powershell
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
-
+NOTE - From here on out you can ssh into the box from another machine
 
 ## Create ssh key
 ```bash
@@ -65,10 +64,10 @@ git submodule update --init --recursive
 
 ## Download Qwen38 Flash Next Model
 ```bash
+mkdir models
 export HF_TOKEN=TODO
 hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
 hf download jesdga/Qwen3.8-FN-NVFP4-DQ6_K.basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
-
 ```
 
 ## Verify basalt is working properly
@@ -87,17 +86,9 @@ basalt doctor: no problems found
 ## Update nix configuration
 
 ```bash
-sudo rm /etc/nixos/configuration.nix
-sudo rm /etc/nixos/hardware-configuration.nix
 sudo ln -is /etc/nixos/configuration.nix ~/aibox/configuration.nix
-sudo ln -is /etc/nixos/hardware-configuration.nix ~/aibox/hardware-configuration.nix
 sudo nixos-rebuild switch
 sudo reboot -h now
 ```
 
-## generate ssh key
-```bash
-ssh-keygen -t ed25519 -C "chafey@gmail.com"
-```
-
-Add ssh public key to github
+NOTE - this config disables password ssh auth for security purposes, you must have your ssh key copied over before!
