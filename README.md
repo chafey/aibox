@@ -15,6 +15,37 @@ TODO
 
 ## Install NixOS
 
+- Create 1GB Boot partition (FAT32)
+- Create 128GB Swap partition
+- Create root partion with remaining space
+
+## Update nixos to latest
+```bash
+sudo nixos-rebuild switch --upgrade
+sudo reboot -h now
+```
+
+## Pull repository
+
+```bash
+cd ~
+nix-shell -p git
+git clone https://github.com/chafey/aibox.git
+cd aibox
+```
+
+## Update nix configuration
+
+```bash
+sudo rm /etc/nixos/configuration.nix
+sudo rm /etc/nixos/hardware-configuration.nix
+sudo ln -is /etc/nixos/configuration.nix ~/aibox/nixconfig/configuration-init.nix
+sudo ln -is /etc/nixos/hardware-configuration.nix ~/aibox/nixconfig/hardware-configuration.nix
+sudo nixos-rebuild switch
+sudo reboot -h now
+```
+
+
 ## generate ssh key
 ```bash
 ssh-keygen -t ed25519 -C "chafey@gmail.com"
@@ -22,14 +53,6 @@ ssh-keygen -t ed25519 -C "chafey@gmail.com"
 
 Add ssh public key to github 
 
-## Pull repository and submodules
-
-```bash
-cd ~
-git clone git@github.com:chafey/aibox.git
-cd aibox
-git submodule update --init --recursive
-```
 
 ## Setup build environment
 ```bash
