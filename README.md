@@ -76,9 +76,13 @@ basalt doctor: no problems found
 ## Download Qwen38 Flash Next Model
 ```bash
 mkdir models
-export HF_TOKEN=TODO
+export HF_TOKEN="GET FROM HUGGINGFACE"
+hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
+```
+
+OPTIONAL: download qwen3-35b
+```bash
 hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
-hf download jesdga/Qwen3.8-FN-NVFP4-DQ6_K.basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
 ```
 
 ## Update nix configuration
