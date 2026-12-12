@@ -20,6 +20,7 @@ TODO
 - Create root partion with remaining space
 
 
+
 ## Pull repository
 
 ```bash
@@ -42,6 +43,13 @@ NOTE - From here on out you can ssh into the box from another machine
 ```powershell
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh chafey@nixosai "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
+
+
+## Create ssh key
+```bash
+ssh-keygen -t ed25519 -C "chafey@gmail.com"
+```
+upload key to github
 
 ## Setup build environment
 ```bash
