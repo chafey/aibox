@@ -9,9 +9,14 @@ Local LLM Setup for my ai box
 
 # TODO
 
-- add cloudflare tunnel
-- add comfyui?
-- add btop-cuda
+- finish cloudflare tunnel (currently references a secret token in a manually created file)
+- figure out how to handle secrets properly (for cloudflare token, ssh keys, etc)
+- run basalt as a differnet user than chafey (nobody?) to improve security
+- improve security (enable firewall, ?)
+- optimize bios settings
+- add comfyui?  5090?
+- remove docker?
+- consider moving shell.nix to configuration.nix?
 
 # Instructions
 
