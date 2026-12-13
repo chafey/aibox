@@ -10,7 +10,6 @@ Local LLM Setup for my ai box
 # TODO
 
 - add cloudflare tunnel
-- add openwebui
 - add comfyui?
 - add btop-cuda
 

@@ -10,7 +10,53 @@
     ./hardware-configuration.nix
   ];
 
+  services.open-webui = {
+    enable = true;
+    port = 8080;
+    host = "0.0.0.0";
+    environment = {
+      ENABLE_OLLAMA_API = "False";
+      ENABLE_OPENAI_API = "True";
+      OPENAI_API_BASE_URL = "http://127.0.0.1:8000/v1";
+      ENABLE_WEB_SEARCH = "True";
+      WEB_SEARCH_ENGINE = "duckduckgo";
+    };
+  };
 
+  # log to ram to minimize ssd writing
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxUse = "100M";
+  };
+
+   # use none schedule for nvme drive to improve speed
+  services.udev.extraRules = ''
+    ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*p[0-9]*", ATTR{queue/scheduler}="none"
+    KERNEL=="uinput", MODE="0660", GROUP="input", SYMLINK+="uinput"
+  '';
+
+  # Systemd service for remote-managed Cloudflare Tunnel
+  systemd.services.cloudflare-llm-tunnel = {
+    description = "Cloudflare Tunnel for Local LLM";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    wantedBy = [ "multi-user.target" ];
+
+    serviceConfig = {
+      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file /tmp/cloudflaredtoken";
+      Restart = "always";
+      RestartSec = "5s";
+      User = "nobody";
+      Group = "nogroup";
+
+      # Basic systemd sandboxing
+      ProtectSystem = "full";
+      ProtectHome = true;
+      NoNewPrivileges = true;
+    };
+  };
+
+  # Systemd service for remote-managed Cloudflare Tunnel
   systemd.services.basalt = {
     description = "Basalt";
     # Start after network is up (use "multi-user.target" if it doesn't need network)
@@ -23,7 +69,7 @@
     serviceConfig = {
       # Replace with the actual path to your binary
       ExecStart = ''
-        ${pkgs.nix}/bin/nix-shell /home/chafey/aibox/shell.nix --run "/home/chafey/aibox/basalt/bin/basalt serve --config /home/chafey/aibox/config/q38fn.json"
+        ${pkgs.nix}/bin/nix-shell /home/chafey/aibox/shell.nix --run "/home/chafey/aibox/basalt/bin/basalt serve --config ${../config/q38fn.json}"
       '';
       #ExecStart = "/home/chafey/src/basalt/basalt/bin/basalt serve --config q38fn.json";
 
@@ -50,9 +96,6 @@
   # disable firewall
   networking.firewall.enable = false;
 
-  # prevent auto suspend
-  services.displayManager.gdm.autoSuspend = false;
-
   # enable ld system wide
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -75,22 +118,15 @@
   # Enable Docker
   virtualisation.docker.enable = true;
 
-  #----------------------#
-
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nixosai"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  # set hostname
+  networking.hostName = "nixosai";
 
   # Enable networking
   networking.networkmanager.enable = true;
-
 
   # Set your time zone.
   time.timeZone = "America/Chicago";
@@ -110,34 +146,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the GNOME Desktop Environment.
-  #services.displayManager.gdm.enable = true;
-  #services.desktopManager.gnome.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    # jack.enable = true;
-  };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."chafey" = {
     isNormalUser = true;
@@ -147,10 +155,6 @@
     #  thunderbird
   ];
 };
-
-
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # Direnv
   programs.direnv.enable = true;
@@ -176,29 +180,12 @@
         set autoindent
       '';
     })
+    cloudflared
+    open-webui
     git
     wget
     curl
   ];
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
