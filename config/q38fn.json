@@ -2,7 +2,7 @@
   "version": 2,
   "models": [
     { 
-      "model": "/home/chafey/aibox/models/Qwen3.8-FN-NVFP4-DQ6_K.basalt", 
+      "model": "/srv/basalt/models/Qwen3.8-FN-NVFP4-DQ6_K.basalt", 
       "alias": "q38fn", 
       "gpu": 0, 
       "kv": "int8",
