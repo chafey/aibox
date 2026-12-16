@@ -1,3 +1,4 @@
 models/*.basalt
 .direnv
 config/*.totals.*
+models

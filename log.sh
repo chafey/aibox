@@ -1,0 +1,1 @@
+journalctl -Iu basalt

@@ -2,13 +2,52 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
-
+{ config, pkgs, lib, ... }:
+let
+  nvidiaPkg = config.hardware.nvidia.package;
+in
 {
   imports =
     [ # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
+  
+  # Keep the NVIDIA driver state loaded on your headless server
+  hardware.nvidia.nvidiaPersistenced = true;
+
+    services.lact = {
+    enable = true;
+    settings = {
+      version = 5;
+      daemon = {
+        log_level = "info";
+        admin_group = "wheel";
+        disable_clocks_cleanup = false;
+      };
+      apply_settings_timer = 5;
+      gpus."10DE:2BB4-10DE:204C-0000:c1:00.0" = 
+      {
+        #mem_clock_offsets."0" = 0;
+        power_cap = 300.0; # Must be a float within 250.0 - 325.0
+      };
+      profiles.Overclocked.gpus."10DE:2BB4-10DE:204C-0000:c1:00.0" =
+      {
+        power_mizer_mode = "PreferMaximumPerformance";
+        power_cap = 325;
+        mem_clock_offsets."0" = 2700;
+        gpu_clock_offsets."0" = 300;
+        max_core_clock = 2300;
+        min_core_clock = 210;
+      };
+      current_profile = "Overclocked";
+    };
+  };
+
+  # Strip quotes from numeric p-state keys ('0': -> 0:) when NixOS copies settings to /etc/lact/config.yaml
+  systemd.services.lactd.preStart = lib.mkAfter ''
+    ${pkgs.gnused}/bin/sed -i -E "s/^([[:space:]]*)'([0-9]+)':/\1\2:/g" /etc/lact/config.yaml
+  '';
+
 
   services.open-webui = {
     enable = true;
@@ -37,6 +76,7 @@
 
   # Systemd service for remote-managed Cloudflare Tunnel
   systemd.services.cloudflare-llm-tunnel = {
+    enable = false;
     description = "Cloudflare Tunnel for Local LLM";
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
@@ -58,6 +98,7 @@
 
   # Systemd service for remote-managed Cloudflare Tunnel
   systemd.services.basalt = {
+    enable = false;
     description = "Basalt";
     # Start after network is up (use "multi-user.target" if it doesn't need network)
     wantedBy = [ "multi-user.target" ];
@@ -123,7 +164,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # set hostname
-  networking.hostName = "nixosai";
+  networking.hostName = "nixostr";
 
   # Enable networking
   networking.networkmanager.enable = true;
