@@ -141,7 +141,6 @@ The scripts in `scripts/` run the freshly built binary from
 `./stop.sh`, inspect with `./log.sh`):
 
 ```bash
-./scripts/runq38fn.sh      # ad-hoc serve using config/q38fn.json
 ./scripts/benchq38fn.sh    # basalt-bench submission
 ./scripts/benchds41.sh
 ```

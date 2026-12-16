@@ -30,6 +30,10 @@ fi
 if [ -f "$cache_dir/$file" ]; then
   echo "using cached $cache_dir/$file (delete to re-download)"
 else
+  if ! command -v hf >/dev/null 2>&1; then
+    echo "hf not found - run inside the build env (direnv allow)" >&2
+    exit 1
+  fi
   : "${HF_TOKEN:?set HF_TOKEN (huggingface.co -> settings -> access tokens) first}"
   mkdir -p "$cache_dir"
   hf download "$repo" "$file" --local-dir "$cache_dir"
